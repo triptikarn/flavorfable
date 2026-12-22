@@ -1,60 +1,83 @@
 import "./Auth.css";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Mail, Lock, Crown } from "lucide-react";
-import logo from "../assets/logo.png";
+import { Mail, Lock } from "lucide-react";
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    navigate("/account");
+    setError("");
+
+    try {
+      const response = await fetch(
+        "https://flavorfable-backend.onrender.com/api/auth/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || "Login failed");
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      navigate("/account");
+    } catch (err) {
+      setError("Backend is not running. Please start the server first.");
+    }
   };
 
   return (
-    <section className="auth">
+    <div className="auth-page">
       <div className="auth-card">
-        {/* <img src="/logo.png" alt="FlavorFable Logo" className="auth-logo" /> */}
-<img src={logo} alt="FlavorFable" className="logo"/>
-        <p className="auth-small">
-          {/* <Crown size={15} /> Welcome back */}
-        </p>
-
-        <h2>Login to FlavorFable</h2>
+        <img src="/logo.png" alt="FlavorFable Logo" className="auth-logo" />
+        <p className="auth-small">Welcome back</p>
+        <h1>Login to FlavorFable</h1>
         <p className="auth-text">
           Login to save your favourite recipes and food stories.
         </p>
 
-        <form className="auth-form" onSubmit={handleLogin}>
-          <label>
-            Email
-            <span className="auth-input">
-              <Mail size={18} />
-              <input
-                type="email"
-                placeholder="Enter your email"
-                autoComplete="email"
-                required
-              />
-            </span>
-          </label>
+        <form onSubmit={handleLogin}>
+          <label>Email</label>
+          <div className="auth-input">
+            <Mail size={18} />
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-          <label>
-            Password
-            <span className="auth-input">
-              <Lock size={18} />
-              <input
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                required
-              />
-            </span>
-          </label>
+          <label>Password</label>
+          <div className="auth-input">
+            <Lock size={18} />
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
 
-          <p className="auth-forgot">
-            <Link to="/forgot-password">Forgot Password?</Link>
-          </p>
+          <Link to="/forgot-password" className="auth-forgot">
+            Forgot Password?
+          </Link>
+
+          {error && <p className="auth-error">{error}</p>}
 
           <button type="submit" className="auth-button">
             Login
@@ -65,7 +88,7 @@ function Login() {
           New to FlavorFable? <Link to="/signup">Create an account</Link>
         </p>
       </div>
-    </section>
+    </div>
   );
 }
 
