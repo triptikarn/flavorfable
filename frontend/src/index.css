@@ -1,0 +1,69 @@
+body{
+    margin:0;
+}
+
+
+#root{
+    Width:100%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatImage {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.recipe-card,
+.dish-card,
+.category-card {
+  animation: fadeUp 0.7s ease both;
+}
+
+.recipe-card:nth-child(2),
+.dish-card:nth-child(2),
+.category-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.recipe-card:nth-child(3),
+.dish-card:nth-child(3),
+.category-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.recipe-card:nth-child(4),
+.dish-card:nth-child(4),
+.category-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.hero-image img {
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+button,
+.recipe-button {
+  transition: transform 0.25s ease;
+}
+
+button:hover,
+.recipe-button:hover {
+  transform: scale(1.05);
+}

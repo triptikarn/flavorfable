@@ -1,0 +1,130 @@
+.auth {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  color: #3b2314;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fffaf0;
+  border: 1px solid #ecd9ae;
+  border-radius: 30px;
+  padding: 42px 38px;
+  text-align: center;
+  box-shadow: 0 24px 55px rgba(59, 35, 20, 0.13);
+}
+
+.auth-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  background: #fff3df;
+  margin-bottom: 16px;
+}
+
+.auth-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c99700;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin: 0;
+}
+
+.auth-card h2 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 14px 0 10px;
+  color: #8e1523;
+}
+
+.auth-text {
+  color: #5b4030;
+  line-height: 1.6;
+  margin: 0 0 30px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.auth-form label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.auth-input {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff8ec;
+  border: 1px solid #ecd9ae;
+  border-radius: 16px;
+  padding: 0 16px;
+  color: #8e1523;
+}
+
+.auth-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 16px 0;
+  font-size: 15px;
+  color: #3b2314;
+}
+
+.auth-input:focus-within {
+  border-color: #8e1523;
+}
+
+.auth-button {
+  margin-top: 8px;
+  background: #8e1523;
+  color: #fff8ec;
+  border: none;
+  border-radius: 999px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-button:hover {
+  background: #6f0f1b;
+}
+
+.auth-bottom {
+  margin: 26px 0 0;
+  color: #5b4030;
+}
+
+.auth-bottom a {
+  color: #8e1523;
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-forgot {
+  text-align: right;
+  margin: 0;
+}
+
+.auth-forgot a {
+  color: #8e1523;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
