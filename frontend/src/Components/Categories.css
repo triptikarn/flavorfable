@@ -104,3 +104,24 @@
     font-size: 38px;
   }
 }
+
+@media (max-width: 768px) {
+  .categories {
+    padding: 46px 16px 56px;
+  }
+
+  .categories-heading {
+    font-size: 32px;
+  }
+
+  .categories-text {
+    font-size: 16px;
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-heading {
+    font-size: 28px;
+  }
+}

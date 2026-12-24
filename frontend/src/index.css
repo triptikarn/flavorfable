@@ -67,3 +67,17 @@ button:hover,
 .recipe-button:hover {
   transform: scale(1.05);
 }
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}

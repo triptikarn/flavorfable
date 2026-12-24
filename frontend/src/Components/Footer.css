@@ -93,3 +93,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .footer-top {
+    gap: 28px;
+    padding: 44px 18px 34px;
+  }
+
+  .footer-brand h3 {
+    font-size: 24px;
+  }
+
+  .footer-logo-box {
+    text-align: left;
+  }
+
+  .footer-logo-img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .footer-bottom {
+    padding: 16px;
+    font-size: 14px;
+  }
+}

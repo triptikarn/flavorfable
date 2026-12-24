@@ -182,3 +182,34 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .account {
+    min-height: auto;
+    padding: 36px 14px 50px;
+  }
+
+  .account-card {
+    padding: 30px 18px;
+    border-radius: 24px;
+  }
+
+  .account-logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .account-card h2 {
+    font-size: 28px;
+  }
+
+  .account-dp {
+    width: 96px;
+    height: 96px;
+  }
+
+  .account-info {
+    padding: 16px;
+    overflow-wrap: break-word;
+  }
+}

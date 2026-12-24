@@ -98,3 +98,46 @@
     height: 360px;
   }
 }
+@media (max-width: 768px) {
+  .recipe-detail {
+    padding: 36px 16px 56px;
+  }
+
+  .detail-top {
+    gap: 30px;
+  }
+
+  .detail-top img {
+    height: 280px;
+    border-width: 4px;
+  }
+
+  .detail-top h1 {
+    font-size: 34px;
+  }
+
+  .detail-meta {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin: 20px 0;
+  }
+
+  .detail-top h2,
+  .steps-heading {
+    font-size: 24px;
+  }
+
+  .steps {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-top h1 {
+    font-size: 29px;
+  }
+
+  .detail-top img {
+    height: 230px;
+  }
+}
